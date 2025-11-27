@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Quiz Prank</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        overflow: hidden; /* prevent scrolling when video is fullscreen */
+    }
+    input {
+        padding: 5px;
+        font-size: 16px;
+        width: 80px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        margin: 10px;
+        cursor: pointer;
+    }
+    .hidden {
+        display: none;
+    }
+    #prankVideo {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        object-fit: cover;
+        background: black;
+    }
+</style>
+</head>
+<body>
+
+<h1 id="title">Math Quiz</h1>
+
+<div id="level1">
+    <h2>Easy: 9 × 8 = ?</h2>
+    <input type="number" id="answer1">
+    <button onclick="checkAnswer1()">Submit</button>
+</div>
+
+<div id="level2" class="hidden">
+    <h2>Normal: 12 × 7 = ?</h2>
+    <input type="number" id="answer2">
+    <button onclick="checkAnswer2()">Submit</button>
+</div>
+
+<div id="level3" class="hidden">
+    <h2>Hard: 15 × 9 = ?</h2>
+    <input type="number" id="answer3">
+    <button onclick="checkAnswer3()">Submit</button>
+</div>
+
+<div id="finalLevel" class="hidden">
+    <h2>Difficult: 23 × 17 = ?</h2>
+    <input type="number" id="answer4">
+    <button onclick="showVideo()">Submit</button>
+</div>
+
+<!-- Fullscreen video -->
+<video id="prankVideo" class="hidden" playsinline>
+    <source src="/87a429da7b87f05f97fbe47cf73307bb.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<script>
+function checkAnswer1() {
+    if (parseInt(document.getElementById('answer1').value) === 72) {
+        document.getElementById('level1').classList.add('hidden');
+        document.getElementById('level2').classList.remove('hidden');
+    } else alert("Try again!");
+}
+
+function checkAnswer2() {
+    if (parseInt(document.getElementById('answer2').value) === 84) {
+        document.getElementById('level2').classList.add('hidden');
+        document.getElementById('level3').classList.remove('hidden');
+    } else alert("Try again!");
+}
+
+function checkAnswer3() {
+    if (parseInt(document.getElementById('answer3').value) === 135) {
+        document.getElementById('level3').classList.add('hidden');
+        document.getElementById('finalLevel').classList.remove('hidden');
+    } else alert("Try again!");
+}
+
+function showVideo() {
+    // Hide all quiz elements
+    document.getElementById('finalLevel').classList.add('hidden');
+    document.getElementById('title').classList.add('hidden');
+    
+    const video = document.getElementById('prankVideo');
+    video.classList.remove('hidden');
+
+    // Mobile-friendly autoplay with sound
+    video.muted = false;
+    video.play().catch(err => console.log("Autoplay failed:", err));
+
+    // Optional: loop the video
+    video.loop = true;
+}
+</script>
+
+</body>
+</html>
